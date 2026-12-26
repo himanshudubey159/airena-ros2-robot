@@ -22,6 +22,15 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- <details><summary><b>Demo &amp; How It Was Built</b></summary>
+  <ul>
+    <li><a href="#final-competition-demo">Final Competition Run (Video)</a></li>
+    <li><a href="#stage-1--initial-bench-setup">Stage 1: Initial Bench Setup</a></li>
+    <li><a href="#stage-2--competition-arena-map">Stage 2: Competition Arena Map</a></li>
+    <li><a href="#stage-3--assembled-esp32-robot">Stage 3: Assembled ESP32 Robot</a></li>
+    <li><a href="#development--testing-footage">Development &amp; Testing Footage (Video)</a></li>
+  </ul>
+  </details>
 - [Hardware & Kit](#hardware--kit)
 - [System Architecture](#system-architecture)
 - [Wiring Schematic & Pinout](#wiring-schematic--pinout)
@@ -56,6 +65,62 @@ Whether you want pure **PID line following**, **ultrasonic-only obstacle avoidan
 | **Two-Stage Line-Lost Recovery** | Stage 1: bounded `360°` rotation sweep (`2.5 s`) → Stage 2: forward creep (`3.0 s`) → Halt & auto-resume |
 | **No-Servo Tank-Turn Obstacle Avoidance** | Whole chassis pivots in place to scan **Right → Center → Left** (or **Left → Center → Right**) + optional **270° Rear Check** |
 | **Median-of-3 Ultrasonic Filtering** | Rejects spurious single-ping acoustic spikes and supports hysteresis (`20 cm` stop / `25 cm` clear) |
+
+---
+
+## Demo & How It Was Built
+
+<details open>
+<summary><b>Click to expand or collapse — Competition Video, Arena Map &amp; Step-by-Step Build Progression</b></summary>
+
+<br/>
+
+<a id="final-competition-demo"></a>
+### Final Competition Demo
+
+> **Primary Run — `2026-12-26 15-50-54`**
+> Full end-to-end demonstration of the autonomous ESP32 robot executing on the competition arena.
+
+| Video | Role | Link |
+|---|---|---|
+| **`2026-12-26 15-50-54`** | **Final Competition Run** — Complete system concept demonstrated live on the track | [**Watch Final Video on Google Drive →**](https://drive.google.com/file/d/1IQE-Egtqz1TbHYBeENFtEK33vgLxBHvX/view?usp=drivesdk) |
+
+---
+
+### Build Progression
+
+<a id="stage-1--initial-bench-setup"></a>
+#### Stage 1 — Initial Bench Setup
+Starting from scratch: loose electronics laid out on the robotics lab workbench prior to assembly — L298N motor driver, IR line sensors, HC-SR04 ultrasonic module, 18650 cell and battery holder, mini breadboard, and bare chassis frame with DC gear motors.
+
+<p align="center">
+  <img src="docs/images/build/01_initial_components.jpg" alt="Stage 1: Early bench setup with bare chassis and unassembled components" width="840"/>
+</p>
+
+<a id="stage-2--competition-arena-map"></a>
+#### Stage 2 — Competition Arena Map
+The full AIRena competition arena (*Center for Intelligent Robotics, IIIT Allahabad*): a high-contrast black-tape line-following course combining sharp 90° turns, T-junctions, acute forks, and zigzags alongside a dedicated cardboard obstacle maze section.
+
+<p align="center">
+  <img src="docs/images/build/02_competition_arena.jpg" alt="Stage 2: Full AIRena competition arena with line-following track and obstacle maze" width="840"/>
+</p>
+
+<a id="stage-3--assembled-esp32-robot"></a>
+#### Stage 3 — Assembled ESP32 Robot
+Top-down view of the completed prototype: ESP32 DevKit, red L298N dual H-bridge driver, dual 18650 Li-ion power pack, yellow TT gear motors, breadboard distribution rails, and front-mounted HC-SR04 ultrasonic sensor wired to the exact GPIO map documented below.
+
+<p align="center">
+  <img src="docs/images/build/03_assembled_robot.jpg" alt="Stage 3: Assembled ESP32 robot with L298N driver, battery pack, and ultrasonic sensor" width="840"/>
+</p>
+
+<a id="development--testing-footage"></a>
+#### Development & Testing Footage
+
+| Video | Role | Link |
+|---|---|---|
+| **`2026-12-26 15-51-02`** | **Build & Test Run** — Additional footage documenting the working robot during testing | [**Watch Testing Video on Google Drive →**](https://drive.google.com/file/d/10bquQi-_pIOmrVeeO-uvOIK0aLUI-fc9/view?usp=drivesdk) |
+
+</details>
 
 ---
 

@@ -6,7 +6,7 @@ firmware/.pio/
 *.map
 
 # Local host test binaries
-build/
+/build/
 test_runner
 
 # OS / Editor files
